@@ -18,6 +18,8 @@ import NotFoundPage from "./pages/NotFoundPage/NotFoundPage";
 import axios from "axios";
 import SignInPopup from "./pages/SignInPage/SignInPopup";
 import LoanTrackingDashboard from "./pages/ApplicationStatusPage/LoanTrackingDashboard";
+import AdminDashboard from "./pages/AdminDashboard/AdminDashboard";
+import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
 export const Context = createContext();
 
 const App = () => {
@@ -27,15 +29,15 @@ const App = () => {
   const fetchData = async () => {
     try {
       const response = await axios.post(
-        "https://api-prod.tartanhq.com/aphrodite/api/auth/v1/login",
+        import.meta.env.VITE_API_URL,
         {
-          username: "Sandbox_RealVariable",
-          password: "Sandbox@1234",
+          username: import.meta.env.VITE_API_USERNAME,
+          password: import.meta.env.VITE_API_PASSWORD,
         },
         {
           headers: {
             "Content-Type": "application/json",
-            "x-api-key": "meLYZlnaaU6pSlOjhsAUeJ56Q1ZNze45WoNpWtei",
+            "x-api-key": import.meta.env.VITE_API_KEY,
           },
         }
       );
@@ -66,7 +68,7 @@ const App = () => {
         {
           headers: {
             "Content-Type": "application/json",
-            "x-api-key": "meLYZlnaaU6pSlOjhsAUeJ56Q1ZNze45WoNpWtei",
+            "x-api-key": import.meta.env.VITE_API_KEY,
             Authorization: `Bearer ${sessionStorage.getItem("token")}`,
           },
         }
@@ -109,6 +111,14 @@ const App = () => {
               element={<FinancialSummaryPage />}
             />
             <Route path="loan-application" element={<BankApplicationPage />} />
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute>
+                  <AdminDashboard />
+                </ProtectedRoute>
+              }
+            />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
           <Chatbot />
